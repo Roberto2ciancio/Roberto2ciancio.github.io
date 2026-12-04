@@ -1,5 +1,7 @@
 /* Everything sits above the fixed 3D canvas. */
 .hero, main, .footer { position: relative; z-index: 1; }
+/* The fixed nav lives inside .hero, so .hero must stack above main or the page covers it. */
+.hero { z-index: 2; }
 
 /* ---------- nav ---------- */
 .nav {
