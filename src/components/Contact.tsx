@@ -1,11 +1,10 @@
 import { useState } from 'react'
 import { AnimatePresence, m } from 'motion/react'
 import { contactRows, profile } from '../data/cv'
-import { useReveal } from '../hooks/useReveal'
-import Pill from './Pill'
+import Scroll3D from './Scroll3D'
+import SectionHead from './SectionHead'
 
 export default function Contact() {
-  const ref = useReveal<HTMLDivElement>()
   const [copied, setCopied] = useState<string | null>(null)
 
   const handleCopy = async (e: React.MouseEvent, copy: string | null, label: string) => {
@@ -21,48 +20,45 @@ export default function Contact() {
   }
 
   return (
-    <section className="contact section wrap" id="contatti" ref={ref} data-reveal>
-      <div className="contact-card card">
-        <h2 className="section-heading contact-heading">Scriviamoci</h2>
-        <p className="muted contact-sub">
-          Disponibile per nuove opportunità come sviluppatore fullstack, a Roma e da remoto.
-        </p>
-        <div className="contact-rows">
-          {contactRows.map((row) => {
-            const isCopied = copied === row.label
-            return (
+    <Scroll3D className="contact wrap" id="contatti">
+      <SectionHead num="07" title="Contatti" />
+      <p className="contact-lead">
+        Cerco un posto come sviluppatore fullstack, a Roma o da remoto. Scrivimi a{' '}
+        <a className="contact-mail" href={`mailto:${profile.email}`}>{profile.email}</a>
+      </p>
+      <ul className="rows">
+        {contactRows.map((row) => {
+          const isCopied = copied === row.label
+          return (
+            <li key={row.label}>
               <a
-                className="contact-row"
-                key={row.label}
+                className="row contact-row"
                 href={row.href}
                 target={row.href.startsWith('http') ? '_blank' : undefined}
                 rel={row.href.startsWith('http') ? 'noreferrer' : undefined}
                 onClick={(e) => handleCopy(e, row.copy, row.label)}
-                data-reveal
               >
-                <span className="small muted contact-row-label">{row.label}</span>
-                <span className="contact-row-value" aria-live="polite">
+                <span className="mono row-meta">{row.label}</span>
+                <span className="contact-value" aria-live="polite">
                   <AnimatePresence mode="wait" initial={false}>
                     <m.span
                       key={isCopied ? 'copied' : 'value'}
-                      className={isCopied ? 'contact-row-copied' : undefined}
-                      initial={{ opacity: 0, y: 8 }}
+                      className={isCopied ? 'is-copied' : undefined}
+                      initial={{ opacity: 0, y: 10 }}
                       animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -8 }}
+                      exit={{ opacity: 0, y: -10 }}
                       transition={{ type: 'spring', visualDuration: 0.25, bounce: 0.2 }}
                     >
                       {isCopied ? 'Copiato negli appunti' : row.value}
                     </m.span>
                   </AnimatePresence>
                 </span>
+                <span className="mono contact-action">{row.copy ? 'Copia' : 'Apri'}</span>
               </a>
-            )
-          })}
-        </div>
-        <Pill className="contact-cta" href={`mailto:${profile.email}`}>
-          <span>Inviami un'email</span>
-        </Pill>
-      </div>
-    </section>
+            </li>
+          )
+        })}
+      </ul>
+    </Scroll3D>
   )
 }

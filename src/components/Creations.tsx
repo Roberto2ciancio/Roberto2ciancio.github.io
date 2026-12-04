@@ -1,34 +1,24 @@
 import { creations } from '../data/cv'
-import { useReveal } from '../hooks/useReveal'
 import Pill from './Pill'
+import Scroll3D from './Scroll3D'
+import SectionHead from './SectionHead'
 
 export default function Creations() {
-  const ref = useReveal<HTMLDivElement>()
   return (
-    <section className="creations section wrap" id="creazioni" ref={ref} data-reveal>
-      <h2 className="section-heading">Creazioni</h2>
-      <ul className="creations-list">
+    <Scroll3D className="creations wrap" id="creazioni">
+      <SectionHead num="03" title="Creazioni" note={`${creations.length} progetti online`} />
+      <ul className="rows">
         {creations.map((item) => (
-          <li className="creation card" key={item.name} data-reveal>
-            <div className="creation-media">
-              <img src={item.icon} alt="" width={512} height={512} loading="lazy" />
-            </div>
+          <li className="row creation" key={item.name}>
+            <img className="creation-icon" src={item.icon} alt="" width={512} height={512} loading="lazy" />
             <div className="creation-body">
               <h3 className="creation-name">{item.name}</h3>
               <p className="creation-desc">{item.description}</p>
-              <ul className="creation-tags">
-                {item.stack.map((tech) => (
-                  <li className="badge" key={tech}>{tech}</li>
-                ))}
-              </ul>
+              <p className="mono creation-stack">{item.stack.join(' / ')}</p>
               <div className="creation-actions">
-                <Pill href={item.appUrl} target="_blank" rel="noreferrer">
-                  <span>{item.appLabel ?? "Apri l'app"}</span>
-                </Pill>
+                <Pill href={item.appUrl} target="_blank" rel="noreferrer">{item.appLabel ?? "Apri l'app"}</Pill>
                 {item.demoUrl && (
-                  <Pill variant="outline" href={item.demoUrl} target="_blank" rel="noreferrer">
-                    <span>Provala senza account</span>
-                  </Pill>
+                  <Pill variant="outline" href={item.demoUrl} target="_blank" rel="noreferrer">Provala senza account</Pill>
                 )}
               </div>
               {item.install && <p className="small muted creation-install">{item.install}</p>}
@@ -36,6 +26,6 @@ export default function Creations() {
           </li>
         ))}
       </ul>
-    </section>
+    </Scroll3D>
   )
 }

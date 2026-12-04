@@ -1,5 +1,3 @@
-import type { ImageKey } from '../assets-src'
-
 export const profile = {
   name: 'Roberto Ciancio',
   role: 'Junior Fullstack Developer',
@@ -74,8 +72,6 @@ export const experience = [
     period: 'giu 2026 – oggi',
     description:
       "Gestione dei ticket di assistenza e supporto agli utenti finali, configurazione hardware e software delle postazioni, collaudi e stress test dei dispositivi prima della distribuzione, coordinamento con il team Intellitronika per la risoluzione di problemi on-site.",
-    image: 'codeScreen' as ImageKey,
-    imageAlt: 'Editor di codice con sintassi colorata su schermo scuro',
   },
   {
     role: "Tecnico dell'Assistenza",
@@ -83,8 +79,6 @@ export const experience = [
     period: 'nov 2025 – oggi',
     description:
       'Assistenza tecnica hardware e software su postazioni client e server, gestione e tracciamento dei ticket su JIRA, installazione e manutenzione di sistemi Windows, cablaggi e apparati di rete, supporto Help Desk di primo e secondo livello.',
-    image: 'networkRack' as ImageKey,
-    imageAlt: 'Rack di rete con switch e cablaggio strutturato',
   },
   {
     role: 'IT Promoter',
@@ -92,8 +86,6 @@ export const experience = [
     period: '2024–2025',
     description:
       'Supporto e promozione di prodotti Google e Microsoft presso i punti vendita, consulenza tecnica ai clienti e demo di prodotto, sviluppo di capacità commerciali e comunicative in contesto retail.',
-    image: 'electronicsShop' as ImageKey,
-    imageAlt: 'Corsia di un negozio di elettronica con scaffali di componenti',
   },
   {
     role: 'Tecnico Informatico',
@@ -101,8 +93,6 @@ export const experience = [
     period: 'mag–ott 2023',
     description:
       'Riparazione di PC fissi e portatili, risoluzione di problemi tecnici e assistenza on-site.',
-    image: 'disassembledLaptop' as ImageKey,
-    imageAlt: 'Un portatile smontato con i componenti interni a vista',
   },
 ]
 

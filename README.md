@@ -1,6 +1,8 @@
-# Roberto Ciancio — sito personale
+# Roberto Ciancio, sito personale
 
-Sito personale / CV online, costruito con React + TypeScript + Vite.
+Sito personale e CV online, costruito con React, TypeScript e Vite.
+
+La scena 3D di sfondo (`src/scene/networkScene.ts`, Three.js) è una rete di nodi che cambia forma con lo scroll e si inclina con il mouse. Le sezioni si inclinano in 3D con Motion (`src/components/Scroll3D.tsx`), mentre anime.js anima il caricamento (`src/loader.ts`) e il nome nell'hero. La build prerenderizza la pagina (`scripts/prerender.mjs`), quindi il testo è leggibile anche senza JavaScript.
 
 ## Sviluppo locale
 
@@ -32,6 +34,3 @@ Questo repository deve chiamarsi esattamente `Roberto2ciancio.github.io` perché
 
 Da lì puoi copiare il link e aggiungerlo al tuo profilo LinkedIn (sezione "Informazioni di contatto" → sito web, o nella sezione "In primo piano").
 
-## Crediti fotografici
-
-Le fotografie reali usate come "respiro" tra le sezioni (non sono foto di Roberto, sono immagini del suo mondo: reti, elettronica, Roma) sono elencate nel footer del sito e in `IMAGE_CREDITS.json`.

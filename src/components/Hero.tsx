@@ -1,69 +1,52 @@
 import { profile } from '../data/cv'
-import { useReveal } from '../hooks/useReveal'
 import { useHeroIntro } from '../hooks/useHeroIntro'
 import Pill from './Pill'
 
-const title = 'Sviluppatore fullstack junior a Roma'
+const nameLines = ['Roberto', 'Ciancio']
 
-const stats = [
-  { value: 14, label: 'Certificazioni AI' },
-  { value: 17, label: 'Certificazioni Full-Stack' },
-  { value: 4, label: 'Esperienze sul campo' },
-]
+const links = [
+  ['#esperienza', 'Esperienza'],
+  ['#creazioni', 'Creazioni'],
+  ['#competenze', 'Competenze'],
+  ['#certificazioni-ai', 'Certificazioni'],
+  ['#contatti', 'Contatti'],
+] as const
 
 export default function Hero() {
-  const introRef = useHeroIntro<HTMLElement>()
-  const ref = useReveal<HTMLDivElement>()
+  const ref = useHeroIntro<HTMLElement>()
   return (
-    <header className="hero" ref={introRef}>
-      <nav className="hero-nav wrap">
-        <span className="hero-nav-mark">Roberto Ciancio</span>
-        <div className="hero-nav-links">
-          <a className="link small" href="#esperienza">Esperienza</a>
-          <a className="link small" href="#creazioni">Creazioni</a>
-          <a className="link small" href="#competenze">Competenze</a>
-          <a className="link small" href="#certificazioni-ai">Certificazioni AI</a>
-          <a className="link small" href="#certificazioni-fullstack">Full-Stack</a>
-          <a className="link small" href="#contatti">Contatti</a>
-        </div>
-        <Pill className="hero-nav-cta" href={profile.cvFile} download>
-          <span>Scarica il CV</span>
-        </Pill>
+    <header className="hero" id="top" ref={ref}>
+      <nav className="nav wrap" aria-label="Sezioni">
+        <a className="nav-mark mono" href="#top">R.C.</a>
+        <ul className="nav-links">
+          {links.map(([href, label]) => (
+            <li key={href}><a className="link mono" href={href}>{label}</a></li>
+          ))}
+        </ul>
+        <a className="link mono nav-cv" href={profile.cvFile} download>CV.pdf</a>
       </nav>
 
-      <div className="hero-glow" aria-hidden="true" />
-
-      <div className="hero-content wrap" ref={ref} data-reveal>
-        <span className="badge hero-badge" data-reveal>Disponibile per nuove opportunità</span>
-        <h1 className="hero-title">
-          {title.split(' ').map((word, i) => (
-            <span key={i}>
-              {i > 0 && ' '}
-              <span className="hero-word">{word}</span>
+      <div className="hero-body wrap">
+        <p className="hero-kicker mono" data-intro>Sviluppatore fullstack junior · Roma</p>
+        <h1 className="hero-name" aria-label={profile.name}>
+          {nameLines.map((line) => (
+            <span className="hero-line" key={line} aria-hidden="true">
+              {[...line].map((ch, i) => (
+                <span className="hero-char" key={i}>{ch}</span>
+              ))}
             </span>
           ))}
         </h1>
-        <p className="lead hero-lead" data-reveal>
-          Supporto IT sul campo, poi un bootcamp intensivo EPICODE per passare a React e Java. Il prossimo
-          obiettivo è la laurea in Informatica, seguita da una magistrale in Cybersecurity.
+        <p className="hero-lead" data-intro>
+          Ho iniziato riparando PC e passando cavi di rete. Oggi scrivo interfacce in React e servizi in Java,
+          e intanto studio per la laurea in Informatica.
         </p>
-        <div className="hero-actions" data-reveal>
-          <Pill href={profile.cvFile} download>
-            <span>Scarica il CV</span>
-          </Pill>
-          <Pill variant="outline" href="#contatti">
-            <span>Scriviamoci</span>
-          </Pill>
-        </div>
-        <div className="hero-stats" data-reveal>
-          {stats.map((stat) => (
-            <div className="hero-stat" key={stat.label}>
-              <span className="hero-stat-num nums" data-count={stat.value}>{stat.value}</span>
-              <span className="small muted">{stat.label}</span>
-            </div>
-          ))}
+        <div className="hero-actions" data-intro>
+          <Pill href={profile.cvFile} download>Scarica il CV</Pill>
+          <Pill variant="outline" href="#contatti">Contattami</Pill>
         </div>
       </div>
+      <p className="hero-hint mono" aria-hidden="true">Scorri</p>
     </header>
   )
 }
