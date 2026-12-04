@@ -1,6 +1,6 @@
-import type { CSSProperties } from 'react'
 import { creations } from '../data/cv'
 import { useReveal } from '../hooks/useReveal'
+import Pill from './Pill'
 
 export default function Creations() {
   const ref = useReveal<HTMLDivElement>()
@@ -8,8 +8,8 @@ export default function Creations() {
     <section className="creations section wrap" id="creazioni" ref={ref} data-reveal>
       <h2 className="section-heading">Creazioni</h2>
       <ul className="creations-list">
-        {creations.map((item, i) => (
-          <li className="creation card" key={item.name} data-reveal style={{ '--i': i } as CSSProperties}>
+        {creations.map((item) => (
+          <li className="creation card" key={item.name} data-reveal>
             <div className="creation-media">
               <img src={item.icon} alt="" width={512} height={512} loading="lazy" />
             </div>
@@ -22,13 +22,13 @@ export default function Creations() {
                 ))}
               </ul>
               <div className="creation-actions">
-                <a className="pill pill-solid" href={item.appUrl} target="_blank" rel="noreferrer">
+                <Pill href={item.appUrl} target="_blank" rel="noreferrer">
                   <span>{item.appLabel ?? "Apri l'app"}</span>
-                </a>
+                </Pill>
                 {item.demoUrl && (
-                  <a className="pill pill-outline" href={item.demoUrl} target="_blank" rel="noreferrer">
+                  <Pill variant="outline" href={item.demoUrl} target="_blank" rel="noreferrer">
                     <span>Provala senza account</span>
-                  </a>
+                  </Pill>
                 )}
               </div>
               {item.install && <p className="small muted creation-install">{item.install}</p>}

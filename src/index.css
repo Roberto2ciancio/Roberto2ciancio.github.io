@@ -78,7 +78,7 @@ table { border-collapse: collapse; width: 100%; }
   font-weight: 600;
   text-decoration: none;
   white-space: nowrap;
-  transition: transform var(--t-press) var(--ease-out), box-shadow var(--t-hover) ease, background-color var(--t-hover) ease, border-color var(--t-hover) ease, color var(--t-hover) ease;
+  transition: box-shadow var(--t-hover) ease, background-color var(--t-hover) ease, border-color var(--t-hover) ease, color var(--t-hover) ease;
 }
 .pill-solid {
   background: var(--accent);
@@ -86,14 +86,12 @@ table { border-collapse: collapse; width: 100%; }
   box-shadow: 0 0 0 0 rgba(139, 92, 246, 0);
 }
 .pill-solid:hover { background: var(--accent-2); box-shadow: 0 0 28px 2px var(--glow); }
-.pill-solid:active { transform: scale(0.96); }
 .pill-outline {
   background: transparent;
   color: var(--ink);
   border: 1px solid var(--border-strong);
 }
 .pill-outline:hover { border-color: var(--accent-2); color: var(--accent-2); box-shadow: 0 0 20px 0 var(--glow); }
-.pill-outline:active { transform: scale(0.96); }
 
 .badge {
   display: inline-flex;
@@ -121,7 +119,7 @@ table { border-collapse: collapse; width: 100%; }
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  transition: border-color var(--t-hover) ease, transform var(--t-hover) var(--ease-out), box-shadow var(--t-hover) ease;
+  transition: border-color var(--t-hover) ease, transform 420ms var(--ease-spring), box-shadow var(--t-hover) ease;
 }
 @media (hover: hover) and (pointer: fine) {
   .card-hover:hover { border-color: var(--border-strong); transform: translateY(-3px); box-shadow: 0 16px 40px -16px rgba(0, 0, 0, 0.6); }
@@ -150,14 +148,9 @@ table { border-collapse: collapse; width: 100%; }
   clip-path: inset(50%); white-space: nowrap;
 }
 
-/* ---------- reveal-on-scroll (content stays visible without JS) ---------- */
-@media (prefers-reduced-motion: no-preference) {
-  .js [data-reveal] {
-    opacity: 0;
-    transform: translateY(28px);
-    transition: opacity 750ms var(--ease-out), transform 950ms var(--ease-out);
-    transition-delay: calc(var(--i, 0) * 70ms);
-  }
-  .js [data-reveal].is-in,
-  .js .is-in [data-reveal] { opacity: 1; transform: none; }
-}
+/* ---------- reveal-on-scroll (src/hooks/useReveal.ts animates it with Motion) ----------
+   The hidden start state only applies once the head script has confirmed JS and
+   no reduced-motion preference, so the prerendered page stays readable otherwise. */
+.motion-ok [data-reveal]:not(.is-in) { opacity: 0; transform: translateY(28px); transition: none; }
+.motion-ok .hero-word:not(.is-in) { opacity: 0; }
+.hero-word { display: inline-block; }

@@ -1,4 +1,3 @@
-import type { CSSProperties } from 'react'
 import { experience } from '../data/cv'
 import { useReveal } from '../hooks/useReveal'
 import { images } from '../assets-src'
@@ -10,7 +9,7 @@ export default function Work() {
       <h2 className="section-heading">Esperienza</h2>
       <div className="work-grid">
         {experience.map((job, i) => (
-          <article className="work-card card card-hover" key={job.role + job.period} data-reveal style={{ '--i': i } as CSSProperties}>
+          <article className="work-card card card-hover" key={job.role + job.period} data-reveal>
             <div className="work-card-media">
               <img src={images[job.image]} alt={job.imageAlt} loading={i === 0 ? 'eager' : 'lazy'} />
             </div>

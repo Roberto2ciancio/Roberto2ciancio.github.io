@@ -1,6 +1,6 @@
-import type { CSSProperties } from 'react'
 import { fullstackDiploma, fullstackModules } from '../data/cv'
 import { useReveal } from '../hooks/useReveal'
+import Pill from './Pill'
 
 const tracks = ['Frontend', 'React', 'Java', 'Extra'] as const
 
@@ -17,15 +17,15 @@ export default function ProofFullstack() {
         <div>
           <span className="small muted nums">{fullstackDiploma.date}</span>
           <h3 className="proof-fs-diploma-title">{fullstackDiploma.title}</h3>
-          <p className="small muted">{fullstackDiploma.issuer} — diploma del percorso completo</p>
+          <p className="small muted">{fullstackDiploma.issuer}, diploma del percorso completo</p>
         </div>
         <div className="proof-fs-diploma-actions">
-          <a className="pill pill-solid" href={fullstackDiploma.pdfUrl} download>
+          <Pill href={fullstackDiploma.pdfUrl} download>
             <span>Scarica il PDF</span>
-          </a>
-          <a className="pill pill-outline" href={fullstackDiploma.verifyUrl} target="_blank" rel="noreferrer">
+          </Pill>
+          <Pill variant="outline" href={fullstackDiploma.verifyUrl} target="_blank" rel="noreferrer">
             <span>Verifica</span>
-          </a>
+          </Pill>
         </div>
       </div>
 
@@ -36,8 +36,8 @@ export default function ProofFullstack() {
           <div className="proof-fs-track" key={track}>
             <h3 className="proof-fs-track-label">{track}</h3>
             <ul className="proof-fs-list">
-              {items.map((mod, i) => (
-                <li className="proof-fs-row card card-hover" key={mod.verifyUrl} data-reveal style={{ '--i': i } as CSSProperties}>
+              {items.map((mod) => (
+                <li className="proof-fs-row card card-hover" key={mod.verifyUrl} data-reveal>
                   <span className="small muted nums proof-fs-date">{mod.date}</span>
                   {mod.module && <span className="badge proof-fs-module">{mod.module}</span>}
                   <span className="proof-fs-skills">{mod.skills}</span>

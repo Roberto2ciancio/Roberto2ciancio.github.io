@@ -15,7 +15,7 @@ export const profile = {
 
 export const intro = {
   bio:
-    "Roberto Ciancio è uno sviluppatore fullstack junior a Roma: dal supporto IT sul campo al codice, con l'obiettivo di completare la laurea in Informatica e proseguire con una magistrale in Cybersecurity.",
+    "Roberto Ciancio è uno sviluppatore fullstack junior a Roma. Ha lavorato nel supporto IT sul campo e ora scrive codice. Vuole completare la laurea in Informatica e proseguire con una magistrale in Cybersecurity.",
   facts: [
     { label: 'Sede', value: 'Roma (RM), Italia' },
     { label: 'Formazione', value: 'EPICODE, 2025' },
@@ -44,12 +44,12 @@ export const creations: Creation[] = [
     appUrl: 'https://roberto2ciancio.github.io/bere-app/',
     demoUrl: 'https://roberto2ciancio.github.io/bere-app/dev/',
     install:
-      "Non serve uno store: su iPhone aprila in Safari e scegli Aggiungi alla schermata Home, su Android apri il menu di Chrome e scegli Installa app. La versione senza account è una demo: i dati restano sul tuo telefono.",
+      "Non serve uno store. Su iPhone aprila in Safari e scegli Aggiungi alla schermata Home, su Android apri il menu di Chrome e scegli Installa app. La versione senza account è una demo e i dati restano sul tuo telefono.",
   },
   {
     name: 'Controllo Sito',
     description:
-      "Scrivi l'indirizzo di un sito, ottieni un voto e le cose da sistemare in ordine di urgenza, con i passaggi per risolverle. Gratuito, senza account: legge solo ciò che il sito mostra a qualsiasi visitatore.",
+      "Scrivi l'indirizzo di un sito, ottieni un voto e le cose da sistemare in ordine di urgenza, con i passaggi per risolverle. È gratuito e non serve un account. Legge solo ciò che il sito mostra a qualsiasi visitatore.",
     stack: ['React', 'TypeScript', 'Supabase Edge Functions'],
     icon: 'https://roberto2ciancio.github.io/controllo-sito/icon.svg',
     appUrl: 'https://roberto2ciancio.github.io/controllo-sito/',
@@ -58,7 +58,7 @@ export const creations: Creation[] = [
   {
     name: 'Neon Arena',
     description:
-      "Sparatutto 3D in prima persona che gira nel browser. In modalità Zombie affronti 15 ondate sempre più dure con nemici diversi, bonus e armi da potenziare; nel TCT online sfidi altri giocatori squadra contro squadra. Armeria con accessori, mappe a più piani e salvataggi con account.",
+      "Sparatutto 3D in prima persona che gira nel browser. In modalità Zombie affronti 15 ondate sempre più dure con nemici diversi, bonus e armi da potenziare; nel TCT online sfidi altri giocatori squadra contro squadra. Ci sono un'armeria con accessori, mappe a più piani e salvataggi legati all'account.",
     stack: ['TypeScript', 'Three.js', 'WebRTC', 'Web Audio', 'Supabase'],
     icon: 'https://roberto2ciancio.github.io/neon-arena/icon.svg',
     appUrl: 'https://roberto2ciancio.github.io/neon-arena/',
