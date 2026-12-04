@@ -3,7 +3,6 @@ export const profile = {
   role: 'Junior Fullstack Developer',
   city: 'Roma, Italia',
   email: 'ciancioroberto181@gmail.com',
-  phone: '+39 328 978 1813',
   linkedin: 'linkedin.com/in/roberto-ciancio',
   linkedinUrl: 'https://linkedin.com/in/roberto-ciancio',
   github: 'github.com/Roberto2ciancio',
@@ -67,32 +66,24 @@ export const creations: Creation[] = [
 
 export const experience = [
   {
-    role: 'Supporto Tecnico',
-    place: 'Comando Generale dei Carabinieri',
-    period: 'giu 2026 – oggi',
-    description:
-      "Gestione dei ticket di assistenza e supporto agli utenti finali, configurazione hardware e software delle postazioni, collaudi e stress test dei dispositivi prima della distribuzione, coordinamento con il team Intellitronika per la risoluzione di problemi on-site.",
-  },
-  {
     role: "Tecnico dell'Assistenza",
-    place: 'Intellitronika S.r.l.',
-    period: 'nov 2025 – oggi',
+    place: "Intellitronika S.r.l. · dal giu 2026 presso il Comando Generale dei Carabinieri",
+    period: "nov 2025 – oggi",
     description:
-      'Assistenza tecnica hardware e software su postazioni client e server, gestione e tracciamento dei ticket su JIRA, installazione e manutenzione di sistemi Windows, cablaggi e apparati di rete, supporto Help Desk di primo e secondo livello.',
+      "Dal giugno 2026, presso il Comando Generale dei Carabinieri, gestione dei ticket di assistenza e supporto agli utenti finali, configurazione hardware e software delle postazioni, collaudi e stress test dei dispositivi prima della distribuzione. Prima, assistenza hardware e software su postazioni client e server, ticket su JIRA, installazione e manutenzione di sistemi Windows, cablaggi e apparati di rete, Help Desk di primo e secondo livello.",
   },
   {
-    role: 'IT Promoter',
-    place: 'Pardgroup',
-    period: '2024–2025',
+    role: "IT Promoter",
+    place: "Pardgroup",
+    period: "2024–2025",
     description:
-      'Supporto e promozione di prodotti Google e Microsoft presso i punti vendita, consulenza tecnica ai clienti e demo di prodotto, sviluppo di capacità commerciali e comunicative in contesto retail.',
+      "Supporto e promozione di prodotti Google e Microsoft presso i punti vendita, consulenza tecnica ai clienti e demo di prodotto, sviluppo di capacità commerciali e comunicative in contesto retail.",
   },
   {
-    role: 'Tecnico Informatico',
-    place: 'C&D PC Solution',
-    period: 'mag–ott 2023',
-    description:
-      'Riparazione di PC fissi e portatili, risoluzione di problemi tecnici e assistenza on-site.',
+    role: "Tecnico Informatico",
+    place: "C&D PC Solution",
+    period: "mag–ott 2023",
+    description: "Riparazione di PC fissi e portatili, risoluzione di problemi tecnici e assistenza on-site.",
   },
 ]
 
@@ -301,7 +292,6 @@ export const fullstackModules = [
 
 export const contactRows = [
   { label: 'Email', value: profile.email, href: `mailto:${profile.email}`, copy: profile.email },
-  { label: 'Telefono', value: profile.phone, href: `tel:${profile.phone.replace(/\s/g, '')}`, copy: profile.phone },
   { label: 'LinkedIn', value: profile.linkedin, href: profile.linkedinUrl, copy: null },
   { label: 'GitHub', value: profile.github, href: profile.githubUrl, copy: null },
 ]
